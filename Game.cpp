@@ -2,14 +2,11 @@
 #include <random>
 #include "Game.h"
 #include <Player/Player.h>
+#include <Player/Inventory.h>
 
 using namespace std;
 
-Game::Game() {
-    // create new player
-    Player new_player;
-    player = new_player;
-}
+Game::Game() {}
 
 void Game::start() {
     int action;
@@ -39,7 +36,7 @@ void Game::start() {
                 break;
             case 4:
                 player.status();
-                player.inventory();
+                inventory.print();
                 break;
             default:
                 cout << "Sorry, other actions are not available yet.\n";
@@ -68,15 +65,15 @@ void Game::generateEvent() {
 
 void Game::raspberryBushFound() {
     cout << "You found a raspberry bush and gathered some berries.\n";
-    player.addToInventory(ITEM_RASPBERRY, 10);
+    inventory.addItem(ITEM_RASPBERRY, 10);
 }
 
 void Game::bearEncounter() {
     cout << "You encounter a bear.\n";
 
-    if (player.getAmountFromInventory(ITEM_RASPBERRY) > 0) {
+    if (inventory.getItemCount(ITEM_RASPBERRY) > 0) {
         cout << "It ate all your berries. Bear is happy.\n";
-        player.removeFromInventory(ITEM_RASPBERRY);
+        inventory.removeItem(ITEM_RASPBERRY);
     } else {
         cout << "You don't have berries. Bear is sad.\n";
     }
