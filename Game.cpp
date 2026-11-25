@@ -6,6 +6,8 @@
 
 using namespace std;
 
+int readAction();
+
 Game::Game() {}
 
 void Game::start() {
@@ -20,7 +22,7 @@ void Game::start() {
         cout << "4 - Check status and inventory\n";
 
         cout << "Choose action: ";
-        cin >> action;
+        action = readAction();
 
         cout << "\n";
         switch (action) {
@@ -77,5 +79,20 @@ void Game::bearEncounter() {
     } else {
         cout << "You don't have berries. Bear is sad.\n";
     }
+}
 
+int readAction() {
+    string input;
+    if (!getline(cin, input)) {
+        return 0;
+    }
+
+    int action;
+    try {
+        action = stoi(input);
+    } catch (...) {
+        action = 0; // action with 0 doesn't exist
+    }
+
+    return action;
 }
