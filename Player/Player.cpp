@@ -12,3 +12,12 @@ void Player::status() {
 bool Player::isAlive() {
     return health > 0;
 }
+
+void Player::decreaseHP(int amount) {
+    health -= amount;
+    if (health < 0) {
+        health = 0;
+    }
+
+    cout << "" << "\033[32m" << "Health" << "\033[0m" << " was decreased (-" << amount << ")\n";
+}

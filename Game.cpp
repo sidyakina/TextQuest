@@ -27,11 +27,11 @@ void Game::start() {
         cout << "\n";
         switch (action) {
             case 1:
-                cout << "You made several steps\n";
+                cout << "You made several steps.\n";
                 generateEvent();
                 break;
             case 2:
-                cout << "You returned home\n";
+                cout << "You returned home.\n";
                 return;
             case 3:
                 cout << "These trees are truly beautiful, but may be it's time to go further?\n";
@@ -44,12 +44,14 @@ void Game::start() {
                 cout << "Sorry, other actions are not available yet.\n";
         }
     }
+
+    cout << "Player was defeated.\n";
 }
 
 void Game::generateEvent() {
     random_device rd;
     mt19937 gen(rd());
-    uniform_int_distribution<int> dist(0, 2);
+    uniform_int_distribution<int> dist(0, 3);
 
     int event = dist(gen);
 
@@ -59,6 +61,9 @@ void Game::generateEvent() {
             break;
         case 2:
             bearEncounter();
+            break;
+        case 3:
+            areaWithGhosts();
             break;
         default:
             cout << "Nothing happened.\n";
@@ -78,6 +83,46 @@ void Game::bearEncounter() {
         inventory.removeItem(ITEM_RASPBERRY);
     } else {
         cout << "You don't have berries. Bear is sad.\n";
+    }
+}
+
+void Game::areaWithGhosts() {
+    int action;
+
+    while (player.isAlive()) {
+        cout << "\nYou are in an area with ghosts. The area is cursed, but may be you can find some treasures.\n";
+        cout << "Every moment you spent here some HP is drained (2). Leave as fast as you can.\n";
+
+        cout << "----------" << "\033[33m" << "Actions" << "\033[0m" << "----------\n";
+        cout << "1 - Look for treasures\n";
+        cout << "2 - Leave\n";
+        cout << "3 - Do nothing\n";
+        cout << "4 - Check status and inventory (will not advance time)\n";
+
+        cout << "Choose action: ";
+        action = readAction();
+
+        cout << "\n";
+        switch (action) {
+            case 1:
+                cout << "You are looking for treasures. Something is glimmering under nearby bush. It's a gold coin.\n";
+                inventory.addItem(ITEM_GOLD, 1);
+                break;
+            case 2:
+                cout << "You left area. Ghosts will miss you.\n";
+                return;
+            case 3:
+                cout << "You decided to spend some time just enjoying creepy atmosphere. Was it worth it?\n";
+                break;
+            case 4:
+                player.status();
+                inventory.print();
+                continue; // no time was spend on this action
+            default:
+                cout << "Sorry, other actions are not available yet.\n";
+        }
+
+        player.decreaseHP(2);
     }
 }
 

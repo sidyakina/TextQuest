@@ -7,4 +7,5 @@ class Player {
     public:
         void status();
         bool isAlive();
+        void decreaseHP(int amount);
 };

@@ -11,6 +11,7 @@ class Game {
         void generateEvent();
         void raspberryBushFound();
         void bearEncounter();
+        void areaWithGhosts();
     public:
         Game();
         void start();
