@@ -23,7 +23,7 @@ void Inventory::addItem(std::string item, int amount) {
             return;
     }
 
-    cout << item << " (" << amount << ") added to inventory\n";
+    cout << item << " (" << amount << ") was added to inventory\n";
     items[item] += amount;
 }
 
@@ -35,7 +35,7 @@ void Inventory::removeItem(std::string item, int amount) {
     // todo add case items[item] < amount
 
     if (items.count(item)) {
-        cout << item << " (" << amount << ") removed from inventory\n";
+        cout << item << " (" << amount << ") was removed from inventory\n";
         items[item] -= amount;
 
         if (items[item] <= 0) {

@@ -8,6 +8,7 @@ class Game {
         Player player;
         Inventory inventory;
 
+        void characterPage();
         void generateEvent();
         void raspberryBushFound();
         void bearEncounter();

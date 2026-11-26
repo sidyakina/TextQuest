@@ -4,6 +4,7 @@
 #include <map>
 
 inline const std::string ITEM_RASPBERRY = "raspberry";
+inline const int RASPBERRY_HEAL = 4;
 inline const std::string ITEM_GOLD = "gold";
 
 class Inventory {

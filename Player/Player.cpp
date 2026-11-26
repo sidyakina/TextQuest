@@ -6,7 +6,7 @@ using namespace std;
 
 void Player::status() {
     cout << "----------" << "\033[33m" << "Status" << "\033[0m" << "----------\n";
-    cout << "| " << "\033[32m" << "Health" << "\033[0m" << ": " << health << endl;
+    cout << "| " << "\033[32m" << "Health" << "\033[0m" << ": " << health << " [MAX is " << MAX_HEALTH << "]\n";
 }
 
 bool Player::isAlive() {
@@ -20,4 +20,14 @@ void Player::decreaseHP(int amount) {
     }
 
     cout << "" << "\033[32m" << "Health" << "\033[0m" << " was decreased (-" << amount << ")\n";
+}
+
+void Player::increaseHP(int amount) {
+    health += amount;
+    if (health > MAX_HEALTH) {
+        health = MAX_HEALTH;
+        cout << "" << "Your \033[32m" << "Health" << "\033[0m" << " if full: " << MAX_HEALTH << "\n";
+    } else {
+        cout << "" << "\033[32m" << "Health" << "\033[0m" << " was increased (+" << amount << ")\n";
+    }
 }

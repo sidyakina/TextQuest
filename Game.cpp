@@ -19,7 +19,7 @@ void Game::start() {
         cout << "1 - Go further\n";
         cout << "2 - Go home\n";
         cout << "3 - Do nothing\n";
-        cout << "4 - Check status and inventory\n";
+        cout << "4 - Open character page\n";
 
         cout << "Choose action: ";
         action = readAction();
@@ -37,8 +37,7 @@ void Game::start() {
                 cout << "These trees are truly beautiful, but may be it's time to go further?\n";
                 break;
             case 4:
-                player.status();
-                inventory.print();
+                characterPage();
                 break;
             default:
                 cout << "Sorry, other actions are not available yet.\n";
@@ -46,6 +45,42 @@ void Game::start() {
     }
 
     cout << "Player was defeated.\n";
+}
+
+void Game::characterPage() {
+    int action;
+    while (player.isAlive()) {
+            cout << endl;
+
+            player.status();
+            inventory.print();
+
+            cout << "----------" << "\033[33m" << "Actions" << "\033[0m" << "----------\n";
+            cout << "1 - Eat one raspberry [Heals " << RASPBERRY_HEAL << "HP ]\n";
+            cout << "2 - Close character page\n";
+
+            cout << "Choose action: ";
+            action = readAction();
+
+            cout << "\n";
+            switch (action) {
+                case 1:
+                    if (inventory.getItemCount(ITEM_RASPBERRY) > 0) {
+                        // if HP is full you still can eat the berry
+                        cout << "You ate one tasty berry.\n";
+                        inventory.removeItem(ITEM_RASPBERRY, 1);
+                        player.increaseHP(RASPBERRY_HEAL);
+                    } else {
+                        cout << "Sorry, you don't have enough berries.\n";
+                    }
+
+                    break;
+                case 2:
+                    return;
+                default:
+                    cout << "Sorry, other actions are not available yet.\n";
+            }
+    }
 }
 
 void Game::generateEvent() {
@@ -97,7 +132,7 @@ void Game::areaWithGhosts() {
         cout << "1 - Look for treasures\n";
         cout << "2 - Leave\n";
         cout << "3 - Do nothing\n";
-        cout << "4 - Check status and inventory (will not advance time)\n";
+        cout << "4 - Open character page (will not advance time)\n";
 
         cout << "Choose action: ";
         action = readAction();
@@ -115,8 +150,7 @@ void Game::areaWithGhosts() {
                 cout << "You decided to spend some time just enjoying creepy atmosphere. Was it worth it?\n";
                 break;
             case 4:
-                player.status();
-                inventory.print();
+                characterPage();
                 continue; // no time was spend on this action
             default:
                 cout << "Sorry, other actions are not available yet.\n";
