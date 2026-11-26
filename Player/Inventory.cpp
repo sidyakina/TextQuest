@@ -23,29 +23,31 @@ void Inventory::addItem(std::string item, int amount) {
             return;
     }
 
-    cout << item << " (" << amount << ") was added to inventory\n";
+    cout << item << " (" << amount << ") was added to the inventory\n";
     items[item] += amount;
 }
 
-void Inventory::removeItem(std::string item, int amount) {
+bool Inventory::removeItem(std::string item, int amount) {
     if (amount <= 0) {
-        return;
+        return false;
     }
 
-    // todo add case items[item] < amount
-
-    if (items.count(item)) {
-        cout << item << " (" << amount << ") was removed from inventory\n";
-        items[item] -= amount;
-
-        if (items[item] <= 0) {
-            items.erase(item);
-        }
+    if (!items.count(item) || items[item] < amount) {
+        return false;
     }
+
+    cout << item << " (" << amount << ") was removed from the inventory\n";
+    items[item] -= amount;
+
+    if (items[item] <= 0) {
+        items.erase(item);
+    }
+
+    return true;
 }
 
-void Inventory::removeItem(std::string item) {
-    removeItem(item, getItemCount(item));
+bool Inventory::removeItem(std::string item) {
+    return removeItem(item, getItemCount(item));
 }
 
 int Inventory::getItemCount(std::string item) {

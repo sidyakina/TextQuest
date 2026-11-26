@@ -21,7 +21,7 @@ void Game::start() {
         cout << "3 - Do nothing\n";
         cout << "4 - Open character page\n";
 
-        cout << "Choose action: ";
+        cout << "Choose an action: ";
         action = readAction();
 
         cout << "\n";
@@ -34,7 +34,7 @@ void Game::start() {
                 cout << "You returned home.\n";
                 return;
             case 3:
-                cout << "These trees are truly beautiful, but may be it's time to go further?\n";
+                cout << "These trees are truly beautiful, but maybe it's time to go further?\n";
                 break;
             case 4:
                 characterPage();
@@ -44,7 +44,7 @@ void Game::start() {
         }
     }
 
-    cout << "Player was defeated.\n";
+    cout << "Game over :(\n";
 }
 
 void Game::characterPage() {
@@ -59,16 +59,15 @@ void Game::characterPage() {
             cout << "1 - Eat one raspberry [Heals " << RASPBERRY_HEAL << "HP ]\n";
             cout << "2 - Close character page\n";
 
-            cout << "Choose action: ";
+            cout << "Choose an action: ";
             action = readAction();
 
             cout << "\n";
             switch (action) {
                 case 1:
-                    if (inventory.getItemCount(ITEM_RASPBERRY) > 0) {
-                        // if HP is full you still can eat the berry
+                    // if inventory doesn't have berries it will return success = false
+                    if (inventory.removeItem(ITEM_RASPBERRY, 1)) {
                         cout << "You ate one tasty berry.\n";
-                        inventory.removeItem(ITEM_RASPBERRY, 1);
                         player.increaseHP(RASPBERRY_HEAL);
                     } else {
                         cout << "Sorry, you don't have enough berries.\n";
@@ -111,13 +110,12 @@ void Game::raspberryBushFound() {
 }
 
 void Game::bearEncounter() {
-    cout << "You encounter a bear.\n";
+    cout << "You encountered a bear.\n";
 
-    if (inventory.getItemCount(ITEM_RASPBERRY) > 0) {
-        cout << "It ate all your berries. Bear is happy.\n";
-        inventory.removeItem(ITEM_RASPBERRY);
+    if (inventory.removeItem(ITEM_RASPBERRY)) {
+        cout << "It ate all your berries. The bear is happy.\n";
     } else {
-        cout << "You don't have berries. Bear is sad.\n";
+        cout << "You don't have any berries. The bear is sad.\n";
     }
 }
 
@@ -125,8 +123,8 @@ void Game::areaWithGhosts() {
     int action;
 
     while (player.isAlive()) {
-        cout << "\nYou are in an area with ghosts. The area is cursed, but may be you can find some treasures.\n";
-        cout << "Every moment you spent here some HP is drained (2). Leave as fast as you can.\n";
+        cout << "\nYou are in an area with ghosts. The area is cursed, but maybe you can find some treasures.\n";
+        cout << "Every moment you spend here, some HP is drained (2). Leave as fast as you can.\n";
 
         cout << "----------" << "\033[33m" << "Actions" << "\033[0m" << "----------\n";
         cout << "1 - Look for treasures\n";
@@ -134,24 +132,24 @@ void Game::areaWithGhosts() {
         cout << "3 - Do nothing\n";
         cout << "4 - Open character page (will not advance time)\n";
 
-        cout << "Choose action: ";
+        cout << "Choose an action: ";
         action = readAction();
 
         cout << "\n";
         switch (action) {
             case 1:
-                cout << "You are looking for treasures. Something is glimmering under nearby bush. It's a gold coin.\n";
+                cout << "You are looking for treasures. Something is glimmering under a nearby bush. It's a gold coin.\n";
                 inventory.addItem(ITEM_GOLD, 1);
                 break;
             case 2:
-                cout << "You left area. Ghosts will miss you.\n";
+                cout << "You the left area. The ghosts will miss you.\n";
                 return;
             case 3:
-                cout << "You decided to spend some time just enjoying creepy atmosphere. Was it worth it?\n";
+                cout << "You decided to spend some time just enjoying the creepy atmosphere. Was it worth it?\n";
                 break;
             case 4:
                 characterPage();
-                continue; // no time was spend on this action
+                continue; // no time was spent on this action
             default:
                 cout << "Sorry, other actions are not available yet.\n";
         }
@@ -163,14 +161,19 @@ void Game::areaWithGhosts() {
 int readAction() {
     string input;
     if (!getline(cin, input)) {
-        return 0;
+        // handle case: someone closed input to avoid endless loop
+        throw runtime_error("Input stream was unexpectedly closed.");
     }
 
     int action;
     try {
-        action = stoi(input);
+        size_t n;
+        action = stoi(input, &n);
+        if (n != input.size()) {
+            return 0;
+        }
     } catch (...) {
-        action = 0; // action with 0 doesn't exist
+        action = 0; // action 0 doesn't exist
     }
 
     return action;

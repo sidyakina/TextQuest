@@ -1,4 +1,5 @@
 #include <iostream>
+#include <stdexcept>
 #include "Game.h"
 
 using namespace std;
@@ -10,7 +11,13 @@ int main() {
     welcomeMessage();
 
     Game game;
-    game.start();
+
+    try {
+        game.start();
+    } catch (runtime_error& e) {
+        cerr << "\nError: " << e.what() << " The game will be closed.\n";
+        return 1;
+    }
 
     endMessage();
 
@@ -26,5 +33,5 @@ void welcomeMessage() {
 void endMessage() {
     cout << endl;
     cout << "Thank you!\n";
-    cout << "Good bye!\n";
+    cout << "Goodbye!\n";
 }
